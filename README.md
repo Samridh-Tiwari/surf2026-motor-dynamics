@@ -47,8 +47,9 @@ The recordings are too large for GitHub. The stitched spike archive is 1.7 GB,
 the per-session behavioural files total 33 GB, and the LFADS per-session outputs
 total 528 MB. GitHub limits files to 100 MB.
 
-This repository contains the trained checkpoints (2.3 MB each) and every derived
-number, so results can be checked or regenerated without the raw data.
+You can check the reported results against the figures and JSON files in this
+repository. Rerunning the full pipeline requires the lab recordings. Some Part A
+scripts also need the saved LFADS outputs.
 
 ## Quick start
 
@@ -61,9 +62,8 @@ cp paths.env paths.local.env      # edit the paths
 source paths.local.env
 ```
 
-To check a number without running anything, open `partA/results/`. Every value
-quoted in the paper is stored there as JSON. The table below says which file
-holds which number.
+The Part A summary results are in `partA/results/`. The table below points to
+the scripts and the outputs they produce, including the Part B analyses.
 
 To regenerate a figure, set `LFADS_RUNS` and run the script, for example:
 
@@ -138,7 +138,7 @@ Part A needs Python with `numpy`, `scipy`, `h5py`, `scikit-learn`, `matplotlib`,
 PyTorch, which is installed separately. See `requirements.txt`.
 Part B needs MATLAB R2026a.
 
-All stochastic procedures are seeded, so the reported numbers reproduce exactly.
+The analyses use fixed random seeds.
 
 ## Part A pipeline
 
@@ -168,8 +168,8 @@ SMOKE=1 python partA/sweep_dyn.py 61199SOM
 python partA/sweep_dyn.py 61199SOM
 ```
 
-Training can be skipped. The committed `partA/models/<animal>/cfg06.ckpt` is the
-selected model and reproduces every number in the paper.
+Use the committed `partA/models/<animal>/cfg06.ckpt` checkpoints to skip
+retraining. Scripts that read per-session LFADS outputs still need those files.
 
 Analyse. Each script is standalone, prints its numbers, and writes a JSON file.
 

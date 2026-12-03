@@ -475,11 +475,9 @@ holding 36\% of the variance, and is clean in 15 dimensions.
 \item \textbf{Model selection} on autonomy, subject to near-best reconstruction,
 because reconstruction cannot see the difference that matters here
 (\S\ref{sec:sel}).
-\item \textbf{How we perturb.} We first tried time-varying LQR control through
-the model's 4 inferred input channels. On the selected model that gives 0.1\%
-error reduction, because those 4 channels have almost no authority over a
-128-dimensional state. We therefore perturb the state directly, which is closer
-to what a physical intervention would do.
+\item \textbf{How we perturb.} We first tried time-varying LQR through the
+model's four inferred input channels. It reduced the error by 0.1\% in the
+selected model. For the remaining tests we perturb the fitted state directly.
 \item \textbf{GPFA dimensionality} was fixed at 15 to match LFADS rather than
 cross-validated, since the stored \texttt{cvLL} field is empty. This is a matched
 comparison, not a comparison of each method at its own best setting.
@@ -926,14 +924,13 @@ behaviourally useful direction leans toward the manifold but is nowhere near
 contained by it, so any real controller will need sustained input with a
 substantial component in the expensive directions.
 
-The failed LQR analysis is worth keeping in view rather than hiding. The model's
-own four inferred input channels turned out to have essentially no authority over
-a 128-dimensional state, which is itself informative: a physical intervention has
-to reach the state more directly than the model's input parameterisation
-suggests. That is an argument for the nanoscale and optical interfaces developed
-in this laboratory \cite{jayant2019,gonzales2025}, and it distinguishes this
-problem from conventional decoding prostheses \cite{gilja2012}, where the aim is
-to read the state rather than to move it.
+LQR through the inferred inputs barely changed the error in this fit. One
+possible explanation is that the input channels are poorly aligned with the
+state directions that matter for the movement. The result leaves open which
+directions a physical intervention would reach. The nanoscale and optical
+interfaces developed in this laboratory offer ways to test that
+\cite{jayant2019,gonzales2025}. Conventional decoding prostheses use the
+recorded activity to read out the state \cite{gilja2012}.
 
 \paragraph{What Part B settles and what it does not.} It settles the timing.
 Movement intention is readable causally, from unsorted multiunit activity, about

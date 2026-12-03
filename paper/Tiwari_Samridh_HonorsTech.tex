@@ -209,8 +209,7 @@ sessions \texttt{Day2}--\texttt{Day7} within an animal; the stitched archive
 indexes these as \texttt{dataset\_01}--\texttt{08}; LFADS configurations
 \texttt{cfg01}--\texttt{cfg10}, with \texttt{cfg06} selected throughout.
 Environment: conda \texttt{lfads-torch} with PyTorch/CUDA (Part~A) and MATLAB
-R2026a (Part~B); all stochastic procedures are seeded, so the reported numbers
-reproduce exactly.
+R2026a (Part~B). The analyses use fixed random seeds.
 
 \subsection{Reference Methods}
 
@@ -256,10 +255,9 @@ movement.
 \item \textbf{Model selection} on autonomy subject to near-best reconstruction,
 because reconstruction is insensitive to the dynamics/input trade-off
 (\S\ref{sec:sel}).
-\item \textbf{Perturbation actuator.} Time-varying LQR through the model's 4
-inferred input channels yields 0.1\% error reduction, because those channels have
-negligible authority over a 128-D state. We therefore perturb the state
-directly, reflecting a physical intervention.
+\item \textbf{Perturbation actuator.} Time-varying LQR through the model's four
+inferred input channels reduced the error by 0.1\% in the selected model. For
+the remaining tests we perturb the fitted state directly.
 \item \textbf{GPFA dimensionality} fixed at 15 to match LFADS rather than
 cross-validated (stored \texttt{cvLL} is empty): a matched comparison, not one
 at each method's own optimum.
@@ -463,11 +461,10 @@ oculomotor integration \cite{seung1996,zhang1996}.
 single perturbation persists only if aimed within the manifold (75\% vs 8\%),
 and the behavioural axis is tilted toward it but far from contained by it, so a
 practical controller needs sustained input with a substantial off-manifold
-component. The negative LQR result is informative: the model's inferred input
-channels are too low-dimensional to steer a 128-D state, so a physical
-intervention must access the state more directly than the model's
-parameterisation suggests, motivating the nanoscale and optical interfaces
-developed in this laboratory \cite{jayant2019,gonzales2025}.
+component. The model's inferred inputs gave little steering in the LQR test.
+They may be poorly aligned with the directions that matter for the movement.
+Which directions a physical intervention can reach remains an open question
+for the lab's nanoscale and optical interfaces \cite{jayant2019,gonzales2025}.
 
 \textbf{What Part~B does and does not close.} The \emph{timing} requirement is
 met, and the operative engineering constraint identified: the readout rotates
